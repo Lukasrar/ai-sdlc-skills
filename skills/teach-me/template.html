@@ -87,8 +87,10 @@ details p { margin: .75rem 0 0; }
 <main>
   <!-- Write headings in the lesson's language. A heading may say what the section shows. -->
   <h1>{{title}}</h1>
-  <!-- 1. In one sentence -->
-  <p class="lead">{{idea and the problem it solves}}</p>
+  <!-- 1. The story: no heading; the last line asks the question the lesson answers -->
+  <p class="lead">{{how the story starts}}</p>
+  <p>{{what happens, until it goes wrong}}</p>
+  <p><strong>{{the question}}</strong></p>
 
   <!-- 2. Map: alternate .box and .link; add "here" to the concept, box or link -->
   <ul class="flow">
@@ -97,16 +99,13 @@ details p { margin: .75rem 0 0; }
     <li class="box">{{part}}<small>{{what it is}}</small></li>
   </ul>
 
-  <!-- 3. The scene -->
-  <h2>{{scene}}</h2>
-  <p>{{the example}}</p>
-
-  <!-- 4. What goes wrong -->
-  <h2>{{what goes wrong}}</h2>
+  <!-- 3. What goes wrong -->
+  <h2>{{why it failed}}</h2>
   <p>{{step by step, with values}}</p>
   <p class="wrong"><strong>{{result}}</strong> {{why it happened}}</p>
+  <p>{{hook to the analogy}}</p>
 
-  <!-- 5. The analogy -->
+  <!-- 4. The analogy -->
   <section class="analogy">
     <h2>{{analogy}}</h2>
     <p>{{the everyday version}}</p>
@@ -117,25 +116,25 @@ details p { margin: .75rem 0 0; }
     <p><strong>{{where the analogy fails}}</strong> {{explanation}}</p>
   </section>
 
-  <!-- 6. The name, and how it solves the problem -->
+  <!-- 5. The name, and how it solves the problem -->
   <h2>{{the name}}</h2>
   <p>{{explanation}}</p>
 
-  <!-- 7. When to use it, and when not to -->
+  <!-- 6. When to use it, and when not to -->
   <h2>{{when to use it}}</h2>
   <ul><li>{{case}}</li></ul>
   <h2>{{when not to}}</h2>
   <ul><li>{{case}}</li></ul>
 
-  <!-- 8. Mini-dictionary -->
+  <!-- 7. Mini-dictionary -->
   <h2>{{mini-dictionary}}</h2>
   <dl><dt>{{term}}</dt><dd>{{one plain line}}</dd></dl>
 
-  <!-- 9. Your turn -->
+  <!-- 8. Your turn -->
   <h2>{{your turn}}</h2>
   <details><summary>{{question}}</summary><p>{{answer}}</p></details>
 
-  <!-- 10. Sources -->
+  <!-- 9. Sources -->
   <h2>{{sources}}</h2>
   <ul><li><a href="{{url}}">{{source}}</a>: {{what it supports}}</li></ul>
 </main>

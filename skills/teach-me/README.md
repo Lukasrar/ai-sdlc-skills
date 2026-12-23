@@ -23,7 +23,7 @@ For a quick fact in the middle of other work, just ask the agent directly.
 1. Picks one concept. If you ask for too much at once, it suggests an order.
 2. Reads primary sources, such as the official docs, before teaching.
 3. Finds one realistic example and one everyday analogy.
-4. Writes the lesson: the scene, what goes wrong, the analogy and where it fails, the technical name, when to use it and when not to.
+4. Writes the lesson: a short story, what goes wrong in it, the analogy and where it fails, the technical name, when to use it and when not to.
 5. Ends with three questions so you can test yourself.
 
 It stays short. Ask to go deeper on a part and it adds a section to the same lesson.

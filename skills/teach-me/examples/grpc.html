@@ -86,7 +86,9 @@ details p { margin: .75rem 0 0; }
 <body>
 <main>
   <h1>O que é gRPC e por que usar?</h1>
-  <p class="lead">gRPC é um jeito de um programa pedir algo a outro programa seguindo um formulário combinado, para ninguém ter que adivinhar o que o outro quis dizer.</p>
+  <p class="lead">Imagine que você tem uma loja online. Um programa vende os tênis e outro cuida do estoque.</p>
+  <p>Um dia, o que vende pergunta: "tem 3 desse tênis?". Só há 2. Mas ele escreve a pergunta de um jeito que o outro não entende. O outro não reclama. Entende "tem zero?" e responde: "claro que tem!". Pronto, você vendeu um tênis que não existe.</p>
+  <p><strong>Como fazer os dois combinarem as palavras antes de começar a conversar?</strong></p>
 
   <ul class="flow">
     <li class="box">Navegador<small>o cliente comprando</small></li>
@@ -96,17 +98,14 @@ details p { margin: .75rem 0 0; }
     <li class="box">Estoque<small>programa em Go</small></li>
   </ul>
 
-  <h2>Uma loja, dois programas e um tênis</h2>
-  <p>Imagine uma loja online com dois programas. O Compras fecha a venda e o Estoque sabe o que tem na prateleira. Cada um foi feito por um time, em uma linguagem diferente, e os times se falam principalmente na festa de fim de ano.</p>
-  <p>Alguém quer 3 pares do tênis <code>TENIS-42</code>. Só há 2. Antes de vender, o Compras manda um texto perguntando ao Estoque:</p>
+  <h2>Por que ele disse "claro que tem"?</h2>
+  <p>Na nossa loja, o programa Compras fecha a venda e o Estoque sabe o que tem na prateleira. Cada um foi feito por um time, em uma linguagem diferente. Antes de vender, o Compras manda um texto perguntando pelo tênis <code>TENIS-42</code>:</p>
   <pre>{"sku":"TENIS-42","quantidade":3}</pre>
-  <p>O Estoque lê, vê que 3 é mais que 2 e responde que não tem. Tudo certo.</p>
-
-  <h2>Sexta-feira, alguém abrevia uma palavra</h2>
-  <p>Um dia, o time de Compras acha <code>quantidade</code> comprido demais e passa a mandar <code>qtd</code>:</p>
+  <p>Funciona bem, até a sexta-feira em que o time de Compras acha <code>quantidade</code> comprido demais e passa a mandar <code>qtd</code>:</p>
   <pre>{"sku":"TENIS-42","qtd":3}</pre>
-  <p>O Estoque continua procurando <code>quantidade</code>. Em Go, o leitor padrão desse formato ignora os nomes que não conhece. Ele não reclama e deixa a quantidade em zero.</p>
-  <p class="wrong"><strong>O Estoque entende "tem 0 pares?" e responde: claro que tem!</strong> A loja vende 3 tênis que não existem, sem nenhuma mensagem de erro. O combinado entre os times só existia na cabeça das pessoas, e nenhuma ferramenta estava conferindo.</p>
+  <p>O Estoque continua procurando <code>quantidade</code>. Em Go, o leitor padrão desse formato ignora os nomes que não conhece e deixa a quantidade em zero.</p>
+  <p class="wrong"><strong>A loja vende 3 tênis, havendo só 2, sem nenhuma mensagem de erro.</strong> O combinado entre os times só existia na cabeça das pessoas, e nenhuma ferramenta estava conferindo.</p>
+  <p>Como tirar esse combinado da cabeça e colocar no papel? Um restaurante já passou por isso.</p>
 
   <section class="analogy">
     <h2>O garçom criativo e a comanda</h2>
@@ -122,6 +121,7 @@ details p { margin: .75rem 0 0; }
       </tbody>
     </table></div>
     <p><strong>Onde a analogia falha:</strong> qualquer pessoa lê uma comanda de papel. A mensagem do gRPC viaja em um formato feito para máquinas, e você precisa do modelo para decifrar. Além disso, a cozinha fica logo ali, enquanto o outro programa pode estar em outro computador, e a rede no meio do caminho pode falhar.</p>
+    <p>E na loja, quem faz o papel da comanda impressa?</p>
   </section>
 
   <h2>Essa comanda se chama gRPC</h2>
@@ -146,6 +146,7 @@ message Resposta {
   </ul>
   <p>Ele também permite mandar várias mensagens na mesma chamada, nos dois sentidos. É como deixar a cozinha avisar "saiu a entrada, saiu o prato" sem o garçom perguntar toda hora.</p>
   <p>Não é mágica: se o Compras simplesmente esquecer de preencher a quantidade, ela ainda chega como zero. A comanda impede o campo inventado, mas não o garçom distraído.</p>
+  <p>Então vale usar sempre? Calma, depende da cozinha.</p>
 
   <h2>Quando vale a pena</h2>
   <ul>
