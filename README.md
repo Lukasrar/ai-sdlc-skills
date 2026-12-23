@@ -6,7 +6,7 @@ Small skills for AI coding agents, one job each. They are written for Claude Cod
 
 | Skill | What it does | Example |
 |---|---|---|
-| _None yet_ | | |
+| [`teach-me`](skills/teach-me/README.md) | Teaches one concept in plain words, with a funny everyday analogy, as a short HTML lesson. | [`/teach-me o que é gRPC e por que usar?`](skills/teach-me/examples/grpc.html) |
 
 A skill is listed here only after it has been run on a real example, which is kept in its `examples/` folder.
 
@@ -18,7 +18,7 @@ cd ai-sdlc-skills
 scripts/install.sh
 ```
 
-Then open Claude Code and type the skill name. See [docs/install.md](docs/install.md) for installing a single skill, updating and removing.
+Then open Claude Code and type `/teach-me <topic>`. See [docs/install.md](docs/install.md) for installing a single skill, updating and removing.
 
 ## Write a new skill
 

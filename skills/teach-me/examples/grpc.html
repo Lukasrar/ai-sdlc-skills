@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O que é gRPC e por que usar?</title>
+<style>
+/* Edit these variables to change the look. */
+:root {
+  color-scheme: light dark;
+  --page: #f3f7f6;
+  --panel: #ffffff;
+  --ink: #15302c;
+  --soft: #4c6560;
+  --line: #c9d8d4;
+  --main: #0b6e5f;
+  --main-bg: #d8efe9;
+  --bad: #ad3320;
+  --bad-bg: #fbe4de;
+  --fun: #5e4700;
+  --fun-bg: #ffe48a;
+  --title-font: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --text-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --code-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e1b19;
+    --panel: #162825;
+    --ink: #e3efec;
+    --soft: #a3bab5;
+    --line: #2f4843;
+    --main: #6fd3c0;
+    --main-bg: #17443c;
+    --bad: #ff9d8a;
+    --bad-bg: #46211a;
+    --fun: #ffe48a;
+    --fun-bg: #453a14;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.65 var(--text-font); }
+main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+h1, h2 { font-family: var(--title-font); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 0 0 1rem; }
+h2 { font-size: 1.5rem; margin: 3.25rem 0 .75rem; }
+p, ul, ol, dl { margin: 0 0 1rem; }
+a { color: var(--main); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
+code, pre { font-family: var(--code-font); font-size: .9em; }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; overflow-x: auto; line-height: 1.5; }
+.lead { font-size: 1.25rem; line-height: 1.5; }
+
+/* Map and other box-and-arrow drawings. They stack on small screens. */
+.flow { display: flex; align-items: stretch; margin: 1.75rem 0; padding: 0; list-style: none; }
+.flow .box { flex: 1 1 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .8rem; text-align: center; line-height: 1.35; display: flex; flex-direction: column; justify-content: center; }
+.flow .box small { color: var(--soft); }
+.flow .link { flex: 0 0 7rem; padding: 0 .6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: .85rem; line-height: 1.3; color: var(--soft); text-align: center; }
+.flow .link::after { content: "\2192"; font-size: 1.4rem; line-height: 1; }
+.flow .here { color: var(--main); font-weight: 700; font-size: 1rem; }
+.flow .box.here { background: var(--main-bg); border-color: var(--main); }
+
+.wrong { background: var(--bad-bg); border-radius: 10px; padding: 1rem 1.25rem; }
+.wrong strong { color: var(--bad); }
+.analogy { background: var(--fun-bg); color: var(--ink); border-radius: 16px; padding: 1.5rem; margin: 3.25rem 0; }
+.analogy h2 { margin-top: 0; color: var(--fun); }
+.analogy > :last-child { margin-bottom: 0; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--line); }
+.analogy th, .analogy td { border-color: color-mix(in srgb, var(--fun) 35%, transparent); }
+dt { font-weight: 700; }
+dd { margin: 0 0 .75rem; }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 0 0 .75rem; padding: .8rem 1rem; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: .75rem 0 0; }
+
+@media (max-width: 38rem) {
+  .flow { flex-direction: column; }
+  .flow .link { flex-basis: auto; padding: .5rem; }
+  .flow .link::after { content: "\2193"; }
+}
+@media print { body { background: #fff; } main { padding: 0; } .flow, .analogy, details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>O que é gRPC e por que usar?</h1>
+  <p class="lead">gRPC é um jeito de um programa pedir algo a outro programa seguindo um formulário combinado, para ninguém ter que adivinhar o que o outro quis dizer.</p>
+
+  <ul class="flow">
+    <li class="box">Navegador<small>o cliente comprando</small></li>
+    <li class="link">pedido comum da web</li>
+    <li class="box">Compras<small>programa em Node.js</small></li>
+    <li class="link here">gRPC</li>
+    <li class="box">Estoque<small>programa em Go</small></li>
+  </ul>
+
+  <h2>Uma loja, dois programas e um tênis</h2>
+  <p>Imagine uma loja online com dois programas. O Compras fecha a venda e o Estoque sabe o que tem na prateleira. Cada um foi feito por um time, em uma linguagem diferente, e os times se falam principalmente na festa de fim de ano.</p>
+  <p>Alguém quer 3 pares do tênis <code>TENIS-42</code>. Só há 2. Antes de vender, o Compras manda um texto perguntando ao Estoque:</p>
+  <pre>{"sku":"TENIS-42","quantidade":3}</pre>
+  <p>O Estoque lê, vê que 3 é mais que 2 e responde que não tem. Tudo certo.</p>
+
+  <h2>Sexta-feira, alguém abrevia uma palavra</h2>
+  <p>Um dia, o time de Compras acha <code>quantidade</code> comprido demais e passa a mandar <code>qtd</code>:</p>
+  <pre>{"sku":"TENIS-42","qtd":3}</pre>
+  <p>O Estoque continua procurando <code>quantidade</code>. Em Go, o leitor padrão desse formato ignora os nomes que não conhece. Ele não reclama e deixa a quantidade em zero.</p>
+  <p class="wrong"><strong>O Estoque entende "tem 0 pares?" e responde: claro que tem!</strong> A loja vende 3 tênis que não existem, sem nenhuma mensagem de erro. O combinado entre os times só existia na cabeça das pessoas, e nenhuma ferramenta estava conferindo.</p>
+
+  <section class="analogy">
+    <h2>O garçom criativo e a comanda</h2>
+    <p>Num restaurante, o garçom anota o pedido do jeito dele: "2 X s/ ceb p/ 7". A cozinha entende "sem cebola"? "Sete lanches"? O cliente da mesa 7 descobre quando o prato chega.</p>
+    <p>Aí a dona cria uma comanda impressa. O campo 1 é o prato e o campo 2 é a quantidade. O garçom só preenche, e a cozinha sabe exatamente onde olhar. Se ele tentar inventar um campo, não tem onde escrever.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>No restaurante</th><th>Na loja</th></tr></thead>
+      <tbody>
+        <tr><td>Garçom</td><td>Compras, que faz o pedido</td></tr>
+        <tr><td>Cozinha</td><td>Estoque, que responde</td></tr>
+        <tr><td>Modelo da comanda</td><td>Arquivo com o combinado entre os dois</td></tr>
+        <tr><td>Campos numerados</td><td>Dados identificados por número, não por nome</td></tr>
+      </tbody>
+    </table></div>
+    <p><strong>Onde a analogia falha:</strong> qualquer pessoa lê uma comanda de papel. A mensagem do gRPC viaja em um formato feito para máquinas, e você precisa do modelo para decifrar. Além disso, a cozinha fica logo ali, enquanto o outro programa pode estar em outro computador, e a rede no meio do caminho pode falhar.</p>
+  </section>
+
+  <h2>Essa comanda se chama gRPC</h2>
+  <p>Com gRPC, os times escrevem o combinado em um arquivo <code>.proto</code>. Ele diz o que dá para pedir, quais dados vão e quais voltam:</p>
+<pre>service Estoque {
+  rpc TemEstoque (Pedido) returns (Resposta);
+}
+
+message Pedido {
+  string sku = 1;
+  int32 quantidade = 2;
+}
+
+message Resposta {
+  bool disponivel = 1;
+}</pre>
+  <p>Os números 1 e 2 são os campos da comanda. A partir desse arquivo, uma ferramenta gera o código dos dois lados, cada um na sua linguagem. É daí que vêm as três vantagens:</p>
+  <ul>
+    <li><strong>O erro aparece cedo.</strong> O código gerado conhece <code>quantidade</code>, mas não conhece <code>qtd</code>. Quando testamos esse nome errado em Python, a mensagem nem chegou a ser criada: <code>Protocol message Pedido has no "qtd" field</code>. Melhor na sua tela do que na casa do cliente.</li>
+    <li><strong>Parece uma função comum.</strong> O Compras chama <code>TemEstoque</code> como se ela estivesse no próprio programa. O gRPC cuida do envio e da resposta.</li>
+    <li><strong>A mensagem é menor.</strong> Os nomes dos campos não viajam, só os números. No nosso teste, o pedido do tênis caiu de 33 para 12 bytes, contando só o conteúdo.</li>
+  </ul>
+  <p>Ele também permite mandar várias mensagens na mesma chamada, nos dois sentidos. É como deixar a cozinha avisar "saiu a entrada, saiu o prato" sem o garçom perguntar toda hora.</p>
+  <p>Não é mágica: se o Compras simplesmente esquecer de preencher a quantidade, ela ainda chega como zero. A comanda impede o campo inventado, mas não o garçom distraído.</p>
+
+  <h2>Quando vale a pena</h2>
+  <ul>
+    <li>Vários programas internos conversam muito entre si.</li>
+    <li>Cada time usa uma linguagem e todos precisam do mesmo combinado.</li>
+    <li>As informações chegam aos poucos e em tempo real, ou a rede é limitada.</li>
+  </ul>
+
+  <h2>Quando é melhor deixar para lá</h2>
+  <ul>
+    <li><strong>O navegador precisa chamar direto.</strong> Ele não consegue falar gRPC puro. Existe o gRPC-Web, mas ele tem limitações e costuma pedir um intermediário. Por isso, no desenho lá em cima, o navegador usa um pedido comum.</li>
+    <li><strong>Você quer ler a mensagem no olho.</strong> Texto JSON qualquer um abre. A mensagem do gRPC pede uma ferramenta.</li>
+    <li><strong>O projeto é pequeno e tem um time só.</strong> Esta é uma opinião nossa: imprimir comanda para cozinhar em casa costuma dar mais trabalho do que resolver.</li>
+  </ul>
+
+  <h2>Minidicionário</h2>
+  <dl>
+    <dt>gRPC</dt><dd>Ferramenta para um programa chamar funções de outro, mesmo em outro computador, seguindo um combinado escrito.</dd>
+    <dt>RPC</dt><dd>"Chamada de procedimento remoto": usar uma função que roda em outro lugar.</dd>
+    <dt>Arquivo .proto</dt><dd>O modelo da comanda: lista o que dá para pedir e o formato dos dados.</dd>
+    <dt>Protocol Buffers (Protobuf)</dt><dd>O formato compacto que o gRPC usa, por padrão, para descrever e enviar os dados.</dd>
+    <dt>JSON</dt><dd>Formato de texto para trocar dados, com o nome de cada campo escrito por extenso.</dd>
+    <dt>API</dt><dd>A porta de entrada que um programa oferece para outros programas fazerem pedidos.</dd>
+    <dt>Navegador</dt><dd>O programa que abre sites, como Chrome ou Safari.</dd>
+    <dt>Byte</dt><dd>Unidade de tamanho de dados. Uma letra sem acento ocupa um byte no texto do nosso exemplo.</dd>
+    <dt>SKU</dt><dd>O código que identifica um produto no estoque.</dd>
+  </dl>
+
+  <h2>Sua vez</h2>
+  <p>Tente responder em voz alta antes de abrir.</p>
+  <details><summary>Um app de entregas quer mostrar a posição do motoboy a cada segundo. O que o gRPC oferece que ajuda aqui?</summary><p>Uma chamada só pode receber várias mensagens. O app interno pede "me avise da posição" uma vez e o servidor vai mandando as atualizações, sem uma nova pergunta a cada segundo.</p></details>
+  <details><summary>Alguém troca os números no arquivo: sku vira 2 e quantidade vira 1. Só um dos programas é atualizado. Qual é o problema?</summary><p>O número é o que identifica o campo na mensagem. Um lado escreve o produto no campo 2 e o outro procura a quantidade ali. É como mudar a comanda só para o garçom. Por isso, um número em uso não deve ser trocado.</p></details>
+  <details><summary>Um amigo vai criar uma API pública para qualquer site chamar direto do navegador. Você recomendaria gRPC?</summary><p>Em geral, não. O navegador não fala gRPC puro, e quem está de fora ganha com um formato que dá para ler e testar sem ferramenta especial. O gRPC ainda pode ser usado por trás, entre os programas internos.</p></details>
+
+  <h2>Fontes</h2>
+  <ul>
+    <li><a href="https://grpc.io/docs/what-is-grpc/introduction/">Introduction to gRPC</a>: o que é, o arquivo .proto e o código gerado. <strong>Leia esta em seguida.</strong></li>
+    <li><a href="https://grpc.io/docs/what-is-grpc/core-concepts/">Core concepts</a>: chamadas com várias mensagens.</li>
+    <li><a href="https://protobuf.dev/programming-guides/proto3/">Guia do proto3</a>: números dos campos e valor zero quando falta um dado.</li>
+    <li><a href="https://learn.microsoft.com/en-us/aspnet/core/grpc/comparison">Comparação entre gRPC e APIs HTTP, da Microsoft</a>: quando usar, navegador e leitura das mensagens.</li>
+    <li><a href="https://pkg.go.dev/encoding/json">encoding/json, do Go</a>: campos desconhecidos são ignorados.</li>
+  </ul>
+  <p>O erro do <code>qtd</code> em Go, o bloqueio em Python e os tamanhos de 33 e 12 bytes foram testados com o exemplo desta aula.</p>
+</main>
+<script>
+  // Show every answer when the lesson is printed.
+  addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => { d.open = true; }));
+</script>
+</body>
+</html>

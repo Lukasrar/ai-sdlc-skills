@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<style>
+/* Edit these variables to change the look. */
+:root {
+  color-scheme: light dark;
+  --page: #f3f7f6;
+  --panel: #ffffff;
+  --ink: #15302c;
+  --soft: #4c6560;
+  --line: #c9d8d4;
+  --main: #0b6e5f;
+  --main-bg: #d8efe9;
+  --bad: #ad3320;
+  --bad-bg: #fbe4de;
+  --fun: #5e4700;
+  --fun-bg: #ffe48a;
+  --title-font: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
+  --text-font: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --code-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --page: #0e1b19;
+    --panel: #162825;
+    --ink: #e3efec;
+    --soft: #a3bab5;
+    --line: #2f4843;
+    --main: #6fd3c0;
+    --main-bg: #17443c;
+    --bad: #ff9d8a;
+    --bad-bg: #46211a;
+    --fun: #ffe48a;
+    --fun-bg: #453a14;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.65 var(--text-font); }
+main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
+h1, h2 { font-family: var(--title-font); line-height: 1.2; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 0 0 1rem; }
+h2 { font-size: 1.5rem; margin: 3.25rem 0 .75rem; }
+p, ul, ol, dl { margin: 0 0 1rem; }
+a { color: var(--main); }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
+code, pre { font-family: var(--code-font); font-size: .9em; }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; overflow-x: auto; line-height: 1.5; }
+.lead { font-size: 1.25rem; line-height: 1.5; }
+
+/* Map and other box-and-arrow drawings. They stack on small screens. */
+.flow { display: flex; align-items: stretch; margin: 1.75rem 0; padding: 0; list-style: none; }
+.flow .box { flex: 1 1 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .8rem; text-align: center; line-height: 1.35; display: flex; flex-direction: column; justify-content: center; }
+.flow .box small { color: var(--soft); }
+.flow .link { flex: 0 0 7rem; padding: 0 .6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: .85rem; line-height: 1.3; color: var(--soft); text-align: center; }
+.flow .link::after { content: "\2192"; font-size: 1.4rem; line-height: 1; }
+.flow .here { color: var(--main); font-weight: 700; font-size: 1rem; }
+.flow .box.here { background: var(--main-bg); border-color: var(--main); }
+
+.wrong { background: var(--bad-bg); border-radius: 10px; padding: 1rem 1.25rem; }
+.wrong strong { color: var(--bad); }
+.analogy { background: var(--fun-bg); color: var(--ink); border-radius: 16px; padding: 1.5rem; margin: 3.25rem 0; }
+.analogy h2 { margin-top: 0; color: var(--fun); }
+.analogy > :last-child { margin-bottom: 0; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; }
+th, td { text-align: left; vertical-align: top; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--line); }
+.analogy th, .analogy td { border-color: color-mix(in srgb, var(--fun) 35%, transparent); }
+dt { font-weight: 700; }
+dd { margin: 0 0 .75rem; }
+details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 0 0 .75rem; padding: .8rem 1rem; }
+summary { cursor: pointer; font-weight: 600; }
+details p { margin: .75rem 0 0; }
+
+@media (max-width: 38rem) {
+  .flow { flex-direction: column; }
+  .flow .link { flex-basis: auto; padding: .5rem; }
+  .flow .link::after { content: "\2193"; }
+}
+@media print { body { background: #fff; } main { padding: 0; } .flow, .analogy, details { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<main>
+  <!-- Write headings in the lesson's language. A heading may say what the section shows. -->
+  <h1>{{title}}</h1>
+  <!-- 1. In one sentence -->
+  <p class="lead">{{idea and the problem it solves}}</p>
+
+  <!-- 2. Map: alternate .box and .link; add "here" to the concept, box or link -->
+  <ul class="flow">
+    <li class="box">{{part}}<small>{{what it is}}</small></li>
+    <li class="link here">{{concept}}</li>
+    <li class="box">{{part}}<small>{{what it is}}</small></li>
+  </ul>
+
+  <!-- 3. The scene -->
+  <h2>{{scene}}</h2>
+  <p>{{the example}}</p>
+
+  <!-- 4. What goes wrong -->
+  <h2>{{what goes wrong}}</h2>
+  <p>{{step by step, with values}}</p>
+  <p class="wrong"><strong>{{result}}</strong> {{why it happened}}</p>
+
+  <!-- 5. The analogy -->
+  <section class="analogy">
+    <h2>{{analogy}}</h2>
+    <p>{{the everyday version}}</p>
+    <div class="scroll"><table>
+      <thead><tr><th>{{everyday}}</th><th>{{real}}</th></tr></thead>
+      <tbody><tr><td>{{part}}</td><td>{{part}}</td></tr></tbody>
+    </table></div>
+    <p><strong>{{where the analogy fails}}</strong> {{explanation}}</p>
+  </section>
+
+  <!-- 6. The name, and how it solves the problem -->
+  <h2>{{the name}}</h2>
+  <p>{{explanation}}</p>
+
+  <!-- 7. When to use it, and when not to -->
+  <h2>{{when to use it}}</h2>
+  <ul><li>{{case}}</li></ul>
+  <h2>{{when not to}}</h2>
+  <ul><li>{{case}}</li></ul>
+
+  <!-- 8. Mini-dictionary -->
+  <h2>{{mini-dictionary}}</h2>
+  <dl><dt>{{term}}</dt><dd>{{one plain line}}</dd></dl>
+
+  <!-- 9. Your turn -->
+  <h2>{{your turn}}</h2>
+  <details><summary>{{question}}</summary><p>{{answer}}</p></details>
+
+  <!-- 10. Sources -->
+  <h2>{{sources}}</h2>
+  <ul><li><a href="{{url}}">{{source}}</a>: {{what it supports}}</li></ul>
+</main>
+<script>
+  // Show every answer when the lesson is printed.
+  addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => { d.open = true; }));
+</script>
+</body>
+</html>
