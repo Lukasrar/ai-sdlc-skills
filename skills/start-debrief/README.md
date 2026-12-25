@@ -35,5 +35,5 @@ for your approval. No design yet.
 ## Where it fits
 
 Second step of the design flow. Reads the output of
-[`start-briefing`](../start-briefing/README.md) and feeds `start-design`, which
-is not written yet.
+[`start-briefing`](../start-briefing/README.md) and feeds
+[`start-design`](../start-design/README.md).

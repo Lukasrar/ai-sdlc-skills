@@ -46,7 +46,8 @@ write in their language; use Portuguese when nothing shows which one it is.
    - the job: what will be created and what problem it solves;
    - the audience and the goal;
    - the brand: logo, colours, fonts, tone of voice;
-   - references and competitors, liked and disliked;
+   - references and competitors, liked and disliked, and for each one the exact
+     product, with a photo or link when there is one;
    - deadline, budget limits and restrictions;
    - the questions of each chosen type.
 
