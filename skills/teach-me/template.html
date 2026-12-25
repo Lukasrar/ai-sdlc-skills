@@ -3,143 +3,186 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
 <title>{{title}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* Edit these variables to change the look. */
+/* Edit these variables to change the look. Colors also drive the diagrams. */
 :root {
-  color-scheme: light dark;
-  --page: #f3f7f6;
-  --panel: #ffffff;
-  --ink: #15302c;
-  --soft: #4c6560;
-  --line: #c9d8d4;
-  --main: #0b6e5f;
-  --main-bg: #d8efe9;
-  --bad: #ad3320;
-  --bad-bg: #fbe4de;
-  --fun: #5e4700;
-  --fun-bg: #ffe48a;
-  --title-font: ui-rounded, "SF Pro Rounded", "Nunito", "Segoe UI", system-ui, sans-serif;
-  --text-font: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --code-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  color-scheme: dark;
+  --page: #070708;
+  --panel: #101012;
+  --raised: #17171a;
+  --ink: #f5f5f2;
+  --muted: #a8a8a3;
+  --line: #26262a;
+  --accent: #f97316;
+  --good: #5bc48c;
+  --bad: #f0857b;
+  --text-font: Geist, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --code-font: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
-@media screen and (prefers-color-scheme: dark) {
-  :root {
-    --page: #0e1b19;
-    --panel: #162825;
-    --ink: #e3efec;
-    --soft: #a3bab5;
-    --line: #2f4843;
-    --main: #6fd3c0;
-    --main-bg: #17443c;
-    --bad: #ff9d8a;
-    --bad-bg: #46211a;
-    --fun: #ffe48a;
-    --fun-bg: #453a14;
-  }
+@media print {
+  :root { color-scheme: light; --page: #fff; --panel: #fff; --raised: #f4f4f2; --ink: #141416; --muted: #55555a; --line: #d4d4d0; --accent: #b4530a; --good: #1f7a4d; --bad: #a8321f; }
+  main { padding: 0; }
+  figure, pre, .q, .flow, .short { break-inside: avoid; }
+  pre { white-space: pre-wrap; }
+  .why[hidden] { display: block !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.65 var(--text-font); }
-main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 5rem; }
-h1, h2 { font-family: var(--title-font); line-height: 1.2; text-wrap: balance; }
-h1 { font-size: clamp(2rem, 6vw, 2.75rem); margin: 0 0 1rem; }
-h2 { font-size: 1.5rem; margin: 3.25rem 0 .75rem; }
-p, ul, ol, dl { margin: 0 0 1rem; }
-a { color: var(--main); }
-a:focus-visible, summary:focus-visible { outline: 3px solid var(--main); outline-offset: 3px; }
-code, pre { font-family: var(--code-font); font-size: .9em; }
-pre { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; overflow-x: auto; line-height: 1.5; }
-.lead { font-size: 1.25rem; line-height: 1.5; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 1.0625rem/1.65 var(--text-font); -webkit-font-smoothing: antialiased; }
+main { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1.25rem 5rem; }
+::selection { background: var(--accent); color: var(--page); }
+h1, h2 { font-weight: 600; letter-spacing: -.03em; line-height: 1.1; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 7vw, 3.25rem); margin: 0 0 1.25rem; }
+h2 { font-size: clamp(1.4rem, 4vw, 1.85rem); margin: 0 0 1rem; }
+p, ul, ol, dl, pre, figure { margin: 0 0 1rem; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+section { border-top: 1px solid var(--line); margin-top: 3.5rem; padding-top: 2.5rem; }
+.label { font: 500 .75rem/1.4 var(--code-font); letter-spacing: .25em; text-transform: uppercase; color: var(--muted); margin: 0 0 1rem; }
+.label b { color: var(--accent); font-weight: 500; }
+.lead { font-size: 1.2rem; color: var(--muted); }
+code, pre { font-family: var(--code-font); font-size: .875em; }
+pre { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.15rem; overflow-x: auto; line-height: 1.6; }
 
-/* Map and other box-and-arrow drawings. They stack on small screens. */
-.flow { display: flex; align-items: stretch; margin: 1.75rem 0; padding: 0; list-style: none; }
-.flow .box { flex: 1 1 0; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: .8rem; text-align: center; line-height: 1.35; display: flex; flex-direction: column; justify-content: center; }
-.flow .box small { color: var(--soft); }
-.flow .link { flex: 0 0 7rem; padding: 0 .6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: .85rem; line-height: 1.3; color: var(--soft); text-align: center; }
-.flow .link::after { content: "\2192"; font-size: 1.4rem; line-height: 1; }
-.flow .here { color: var(--main); font-weight: 700; font-size: 1rem; }
-.flow .box.here { background: var(--main-bg); border-color: var(--main); }
+/* Map. Boxes alternate with links, and stack on small screens. */
+.flow { display: flex; align-items: stretch; margin: 2rem 0 0; padding: 0; list-style: none; }
+.flow .box { flex: 1 1 0; min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: .8rem .6rem; text-align: center; line-height: 1.35; display: flex; flex-direction: column; justify-content: center; font-size: .95rem; }
+.flow .box small { color: var(--muted); }
+.flow .link { flex: 0 0 5.5rem; padding: 0 .4rem; display: flex; flex-direction: column; align-items: center; justify-content: center; font: .75rem/1.3 var(--code-font); color: var(--muted); text-align: center; }
+.flow .link::after { content: "\2192"; font-size: 1.3rem; line-height: 1; }
+.flow .box.here { border-color: var(--accent); }
+.flow .here { color: var(--accent); }
 
-.wrong { background: var(--bad-bg); border-radius: 10px; padding: 1rem 1.25rem; }
-.wrong strong { color: var(--bad); }
-.analogy { background: var(--fun-bg); color: var(--ink); border-radius: 16px; padding: 1.5rem; margin: 3.25rem 0; }
-.analogy h2 { margin-top: 0; color: var(--fun); }
-.analogy > :last-child { margin-bottom: 0; }
-.scroll { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; margin: 0 0 1rem; }
-th, td { text-align: left; vertical-align: top; padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--line); }
-.analogy th, .analogy td { border-color: color-mix(in srgb, var(--fun) 35%, transparent); }
-dt { font-weight: 700; }
-dd { margin: 0 0 .75rem; }
-details { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin: 0 0 .75rem; padding: .8rem 1rem; }
-summary { cursor: pointer; font-weight: 600; }
+/* Diagrams. Keep the viewBox 400 wide so labels stay readable on a phone,
+   and color only through these classes. */
+figure svg { display: block; width: 100%; max-width: 32rem; height: auto; margin: 1.5rem auto; }
+svg text { font: 14px var(--text-font); fill: var(--ink); }
+svg text.m { font: 12px var(--code-font); }
+svg text.accent { fill: var(--accent); }
+svg text.muted { fill: var(--muted); }
+svg text.bad { fill: var(--bad); }
+svg .node { fill: var(--panel); stroke: var(--line); }
+svg .node.here { stroke: var(--accent); }
+svg .node.fail { stroke: var(--bad); }
+svg .lane { stroke: var(--line); }
+svg .go, svg .back, svg .fail-line { fill: none; stroke-width: 1.5; }
+svg .go { stroke: var(--accent); }
+svg .back { stroke: var(--muted); }
+svg .fail-line { stroke: var(--bad); }
+svg .head-go { fill: var(--accent); }
+svg .head-back { fill: var(--muted); }
+svg .head-fail { fill: var(--bad); }
+
+dt { font-weight: 600; color: var(--accent); margin-top: 1rem; }
+dd { margin: 0; }
+.q { margin-top: 2rem; }
+.q button { display: block; width: 100%; text-align: left; margin: .5rem 0; padding: .7rem 1rem; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; font: inherit; font-size: .95rem; cursor: pointer; }
+.q button:hover { background: var(--raised); }
+.q button.ok { border-color: var(--good); color: var(--good); }
+.q button.no { border-color: var(--bad); color: var(--bad); }
+.why { border-left: 2px solid var(--line); padding-left: 1rem; margin-top: .75rem; }
+details { border: 1px solid var(--line); border-radius: 12px; padding: .8rem 1rem; background: var(--panel); }
+summary { cursor: pointer; font-weight: 500; }
 details p { margin: .75rem 0 0; }
+.short { background: var(--panel); border: 1px solid var(--accent); border-radius: 16px; padding: 1.5rem; margin-top: 3.5rem; }
+.short h2 { font-size: 1.3rem; }
+.short > :last-child { margin-bottom: 0; }
 
-@media (max-width: 38rem) {
+@media screen and (max-width: 40rem) {
   .flow { flex-direction: column; }
-  .flow .link { flex-basis: auto; padding: .5rem; }
+  .flow .link { flex-basis: auto; padding: .4rem; }
   .flow .link::after { content: "\2193"; }
 }
-@media print { body { background: #fff; } main { padding: 0; } .flow, .analogy, details { break-inside: avoid; } }
 </style>
 </head>
 <body>
+<!-- Arrow heads shared by every diagram. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="go" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head-go" d="M0 0 10 5 0 10z"/></marker>
+  <marker id="back" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head-back" d="M0 0 10 5 0 10z"/></marker>
+  <marker id="fail" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="head-fail" d="M0 0 10 5 0 10z"/></marker>
+</defs></svg>
 <main>
-  <!-- Write headings in the lesson's language. A heading may say what the section shows. -->
+  <!-- Write every heading and label in the lesson's language. -->
   <h1>{{title}}</h1>
-  <!-- 1. The story: no heading; the last line asks the question the lesson answers -->
-  <p class="lead">{{how the story starts}}</p>
-  <p>{{what happens, until it goes wrong}}</p>
-  <p><strong>{{the question}}</strong></p>
+  <p class="lead">{{what the reader will be able to say at the end}}</p>
 
-  <!-- 2. Map: alternate .box and .link; add "here" to the concept, box or link -->
+  <!-- Map: alternate .box and .link; add "here" to the concept -->
   <ul class="flow">
     <li class="box">{{part}}<small>{{what it is}}</small></li>
     <li class="link here">{{concept}}</li>
     <li class="box">{{part}}<small>{{what it is}}</small></li>
   </ul>
 
-  <!-- 3. What goes wrong -->
-  <h2>{{why it failed}}</h2>
-  <p>{{step by step, with values}}</p>
-  <p class="wrong"><strong>{{result}}</strong> {{why it happened}}</p>
-  <p>{{hook to the analogy}}</p>
-
-  <!-- 4. The analogy -->
-  <section class="analogy">
-    <h2>{{analogy}}</h2>
-    <p>{{the everyday version}}</p>
-    <div class="scroll"><table>
-      <thead><tr><th>{{everyday}}</th><th>{{real}}</th></tr></thead>
-      <tbody><tr><td>{{part}}</td><td>{{part}}</td></tr></tbody>
-    </table></div>
-    <p><strong>{{where the analogy fails}}</strong> {{explanation}}</p>
+  <!-- One section per step, numbered 01, 02, ... -->
+  <section>
+    <p class="label"><b>01</b> · {{step name}}</p>
+    <h2>{{what happens in this step}}</h2>
+    <p>{{explanation}}</p>
+    <!-- Diagram sample: two sides exchanging messages. Draw your own or delete. -->
+    <figure>
+      <svg viewBox="0 0 400 170" role="img" aria-label="{{what the diagram shows}}">
+        <rect class="node" x="10" y="8" width="120" height="36" rx="8"/><text x="70" y="31" text-anchor="middle">{{side A}}</text>
+        <rect class="node here" x="270" y="8" width="120" height="36" rx="8"/><text x="330" y="31" text-anchor="middle">{{side B}}</text>
+        <line class="lane" x1="70" y1="44" x2="70" y2="162"/><line class="lane" x1="330" y1="44" x2="330" y2="162"/>
+        <line class="go" x1="72" y1="85" x2="328" y2="85" marker-end="url(#go)"/><text class="m accent" x="200" y="76" text-anchor="middle">{{what is sent}}</text>
+        <line class="back" x1="328" y1="135" x2="72" y2="135" marker-end="url(#back)"/><text class="m muted" x="200" y="126" text-anchor="middle">{{what comes back}}</text>
+      </svg>
+    </figure>
+    <pre><code>{{smallest code that shows the idea}}</code></pre>
   </section>
 
-  <!-- 5. The name, and how it solves the problem -->
-  <h2>{{the name}}</h2>
-  <p>{{explanation}}</p>
+  <section>
+    <p class="label">{{when to use it}}</p>
+    <h2>{{when it fits and when it does not}}</h2>
+    <ul><li>{{situation}}</li></ul>
+  </section>
 
-  <!-- 6. When to use it, and when not to -->
-  <h2>{{when to use it}}</h2>
-  <ul><li>{{case}}</li></ul>
-  <h2>{{when not to}}</h2>
-  <ul><li>{{case}}</li></ul>
+  <section>
+    <p class="label">{{terms}}</p>
+    <dl><dt>{{term}}</dt><dd>{{one plain line}}</dd></dl>
+  </section>
 
-  <!-- 7. Mini-dictionary -->
-  <h2>{{mini-dictionary}}</h2>
-  <dl><dt>{{term}}</dt><dd>{{one plain line}}</dd></dl>
+  <section>
+    <p class="label">{{check}}</p>
+    <!-- data-answer is the position of the right button, starting at 0 -->
+    <div class="q" data-answer="1">
+      <p>{{question}}</p>
+      <button type="button">{{option}}</button>
+      <button type="button">{{right option}}</button>
+      <button type="button">{{option}}</button>
+      <p class="why" aria-live="polite" hidden><strong>{{right option}}.</strong> {{why}}</p>
+    </div>
+    <div class="q">
+      <p>{{explain it in your own words}}</p>
+      <details><summary>{{see a model answer}}</summary><p>{{model answer}}</p></details>
+    </div>
+  </section>
 
-  <!-- 8. Your turn -->
-  <h2>{{your turn}}</h2>
-  <details><summary>{{question}}</summary><p>{{answer}}</p></details>
+  <section>
+    <p class="label">{{sources}}</p>
+    <ul><li><a href="{{url}}">{{source}}</a>: {{what it supports}}</li></ul>
+  </section>
 
-  <!-- 9. Sources -->
-  <h2>{{sources}}</h2>
-  <ul><li><a href="{{url}}">{{source}}</a>: {{what it supports}}</li></ul>
+  <!-- Always last -->
+  <div class="short">
+    <p class="label">{{in a few words}}</p>
+    <h2>{{the question}}</h2>
+    <p>{{3 to 5 sentences}}</p>
+  </div>
 </main>
 <script>
-  // Show every answer when the lesson is printed.
+  document.querySelectorAll(".q[data-answer]").forEach(q => {
+    const buttons = [...q.querySelectorAll("button")];
+    buttons.forEach((button, i) => button.addEventListener("click", () => {
+      buttons.forEach(b => b.className = "");
+      button.className = i === Number(q.dataset.answer) ? "ok" : "no";
+      q.querySelector(".why").hidden = false;
+    }));
+  });
   addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => { d.open = true; }));
 </script>
 </body>

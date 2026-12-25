@@ -1,94 +1,62 @@
 # Style
 
-Edit this file to make the lessons sound like you. The agent reads it before
-every lesson.
+Edit this file to make the lessons sound and look like you. The agent reads it
+before every lesson.
 
 ## Who is reading
 
-Lukas: senior software engineer, strong in React/TypeScript, learning backend
-and new concepts. Assume he knows programming, HTTP, JSON and REST. Never
-explain basics he already uses daily unless the concept depends on a detail
-of them. Explain the new thing by connecting it to what he already knows.
+Someone who writes software but knows nothing about the subject of this lesson.
 
-Default language is english.
+- Do not explain what they type every day: variable, function, HTTP request,
+  JSON.
+- Explain everything that belongs to the subject, including words that sound
+  basic to insiders: thread, process, blocking, serialization, contract.
+- They may have heard the word and repeated it without being able to explain it.
+  "Node is single-threaded" is where the lesson starts, not something it may
+  assume.
 
-## The one rule above all: connected flow
+## Language
 
-Write one continuous explanation, not a stack of correct sentences. The
-reader should always know why this sentence comes after the previous one.
+The language of the question. A question in Portuguese gets a lesson in natural
+Brazilian Portuguese, headings included; in English, in English. Keep technical
+names as the field writes them.
 
-Every paragraph follows this movement:
-1. Bridge: pick up something from the paragraph before (the problem, the
-   example, a word just used).
-2. New idea: one new thing, explained in plain words.
-3. Consequence or example: what changes because of it, using the same
-   example from the start.
-4. Hook: end pointing at the question the next paragraph answers.
+## Voice
 
-Use connectors on purpose: porque, então, o problema é que, por isso, só que,
-ou seja, voltando à loja, é aqui que entra... A paragraph that could be moved
-to another position without breaking anything is disconnected: rewrite it.
+Direct and calm, one continuous explanation.
 
-Vary sentence length. Most sentences carry a complete thought with its reason
-attached ("Payments cobrou zero porque procurava outro nome de campo, e
-ninguém comparou os dois lados"). Short sentences are for punch, once in a
-while, not the default rhythm. Paragraphs can have two to five sentences;
-what matters is one idea per paragraph, fully connected.
+- Each paragraph picks up something from the one before, adds one idea, and
+  shows what it changes in the example.
+- Connect sentences with their reason: because, so, the problem is that, which
+  means. A list is for items that really are a list.
+- Short sentences and plain words. Two to four sentences per paragraph.
+- No jokes, no emoji, no suspense: the title already names the concept.
+- Where a diagram says it, the text does not repeat it.
 
-Before delivering, do a revision pass reading the text as if aloud. Fix any
-sentence whose connection to the previous one is not obvious, any pronoun
-without a clear owner, and any jump where the reader would ask "peraí, por
-quê?".
+## Comparisons
 
-## Story and example
+Only when the idea is abstract: 2 or 3 sentences from daily life (a restaurant,
+a queue, a delivery), inside the step that needs it, ending with where it stops
+being true. No section of its own.
 
-Open with the problem happening to someone, in a scene with names and values,
-and stay with the same example until the end. Tell it in order: who wanted
-what, what they did, what went wrong, and what question that leaves. The
-opening can breathe; it does not need to fit in 120 words.
+## Look
 
-Do not interrupt the story with meta-commentary about how the lesson was
-produced ("we ran this", "in our test"). If something was measured or run,
-say the result inside the story, in one clause, and move on.
+From [lukasrar.github.io](https://github.com/Lukasrar/lukasrar.github.io): a
+near-black page, one orange accent, thin lines, no shadows.
 
-## Naming things
+| Role | Value |
+|---|---|
+| Page | `#070708` |
+| Panel / raised panel | `#101012` / `#17171a` |
+| Text / muted text | `#f5f5f2` / `#a8a8a3` |
+| Line | `#26262a` |
+| Accent | `#f97316` |
+| Right / wrong | `#5bc48c` / `#f0857b` |
 
-Do not hide the technical name to create suspense. The title already says it,
-so name it early and plainly: "isso que faltou tem nome: um contrato. O gRPC
-é uma forma de..." Then explain it through the story. Define each new term
-in the same sentence where it first appears, in plain words, and only then
-keep using it.
+- Geist for text and titles, Geist Mono for code, numbers and labels.
+- Step labels are small mono capitals, widely spaced. Titles are semibold and
+  tight.
+- Printing uses a light theme with every answer visible.
 
-## Analogy
-
-One analogy per lesson, from everyday life: restaurant, delivery, moving
-house, construction, football, family party, traffic, queue. Avoid other
-technologies, war and illness.
-
-Introduce the analogy as a small scene, not as a definition: show the waiter,
-the printed order pad, the kitchen. Then walk back to the real problem
-piece by piece, in prose, in the same order the scene presented them:
-"o bloco de pedidos é o arquivo .proto; as caixinhas numeradas são os campos;
-a gráfica que imprime os blocos é o gerador de código". A table may summarise
-this after the prose, never replace it.
-
-End the analogy by saying where it stops being true, and tie that limit back
-to the story: what the cook would do that the program does not.
-
-If the analogy needs a table to be understood at all, it is the wrong analogy.
-
-## Humor
-
-Humor comes from the situation, never from a quota. A dry observation about
-the Friday deploy, the free coffee maker or the lasagna arriving after you
-left is enough. Zero jokes in a section is fine; two forced jokes are not.
-
-Never joke about the reader not knowing something. If a joke needs explaining,
-cut it. No emoji, no memes.
-
-## Length and shape
-
-About 700 to 1,000 words of explanation, not counting dictionary and answers.
-Fewer, fuller sections beat many thin ones. Merge or drop a section when the
-concept does not need it; the mini-dictionary only carries terms that were
-actually new.
+In diagrams the colors keep one meaning: accent for the concept and what is
+sent, muted for what comes back, red for what fails.

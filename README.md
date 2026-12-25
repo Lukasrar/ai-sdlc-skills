@@ -6,7 +6,7 @@ Small skills for AI coding agents, one job each. They are written for Claude Cod
 
 | Skill | What it does | Example |
 |---|---|---|
-| [`teach-me`](skills/teach-me/README.md) | Teaches one concept in plain words, with a funny everyday analogy, as a short HTML lesson. | [`/teach-me o que é gRPC e por que usar?`](skills/teach-me/examples/grpc.html) |
+| [`teach-me`](skills/teach-me/README.md) | Teaches one concept from zero, as a short visual HTML lesson with diagrams and a quiz. | [`/teach-me what is gRPC and why use it?`](skills/teach-me/examples/grpc.html) |
 
 A skill is listed here only after it has been run on a real example, which is kept in its `examples/` folder.
 
