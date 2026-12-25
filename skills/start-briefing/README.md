@@ -36,4 +36,4 @@ Client data does not belong in a public repository. This one ignores
 ## Where it fits
 
 First step of the design flow: briefing, debrief, design, saved context. Its
-output is the input of `start-debrief`, which is not written yet.
+output is the input of [`start-debrief`](../start-debrief/README.md).
