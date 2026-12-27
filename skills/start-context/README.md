@@ -9,6 +9,8 @@ Claude does not have to rediscover the project every time.
 /start-context "Internal billing tool. Never edit old migrations."
 ```
 
+A real run, with its input and output: [this repository](examples/ai-sdlc-skills.md).
+
 ## When to use
 
 - A repository has no `CLAUDE.md`, or it is out of date.
