@@ -1,4 +1,4 @@
-# start-context
+# start-handoff
 
 Saves what was confirmed about a client, so the next job does not start from
 zero.
@@ -6,7 +6,7 @@ zero.
 ## Example
 
 ```
-/start-context "Cliente" retorno-do-cliente.md
+/start-handoff "Cliente" retorno-do-cliente.md
 ```
 
 ## When to use

@@ -37,4 +37,4 @@ placeholders.
 
 Third step of the design flow. Reads the output of
 [`start-debrief`](../start-debrief/README.md) and feeds
-[`start-context`](../start-context/README.md).
+[`start-handoff`](../start-handoff/README.md).

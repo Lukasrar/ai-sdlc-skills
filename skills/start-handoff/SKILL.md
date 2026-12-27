@@ -1,10 +1,10 @@
 ---
-name: start-context
+name: start-handoff
 description: Saves what was confirmed about a client after a design job, such as brand, preferences and approved decisions, so the next briefing does not ask again. Last step of the design flow. Use when the user wants to close a job, save or update a client's context, or record what the client approved or rejected. Not for briefing, debrief or artwork.
 argument-hint: "[client] [client feedback or file]"
 ---
 
-# Start context
+# Start handoff
 
 ## Goal
 
